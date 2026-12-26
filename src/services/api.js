@@ -14,7 +14,7 @@ const api = axios.create({
 // Whenever a user is connected, the token is collected and stored in localStorage. 
 // This interceptor will add the token to every request made using this Axios instance.
 api.interceptors.request.use(
-    (config) => {
+    async (config) => {
         const token = localStorage.getItem('token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
@@ -44,8 +44,8 @@ export const apiService = {
 
     // returns true if user has the specified role, false otherwise
     hasRole: (role) => {
-        const roles = JSON.parse(localStorage.getItem('roles'));
-        return roles ? roles.includes(role) : false;
+        const roles = localStorage.getItem('roles');
+        return roles ? JSON.parse(roles).includes(role) : false;
     },
 
     // returns true if token exists, false otherwise
@@ -55,7 +55,8 @@ export const apiService = {
 
     // checks if the user is admin by checking if he has the 'ADMIN' role
     isAdmin: () => {
-        return this.hasRole('ADMIN');
+        const roles = localStorage.getItem('roles');
+        return roles ? JSON.parse(roles).includes('ADMIN') : false;
     },
 
     // checks if the user is a regular user by checking if he has the 'CUSTOMER' role
@@ -65,7 +66,8 @@ export const apiService = {
 
     // checks if the user is an auditor by checking if he has the 'AUDITOR' role
     isAuditor: () => {
-        return this.hasRole('AUDITOR');
+        const roles = localStorage.getItem('roles');
+        return roles ? JSON.parse(roles).includes('AUDITOR') : false;
     },
 
     // *** PROFILE MANAGEMENT ***
@@ -126,6 +128,11 @@ export const apiService = {
     // makeTransfer method that sends a POST request to the backend API with the transfer details
     makeTransfer: (transferData) => {
         return api.post('/transactions', transferData);
+    },
+
+    // makeDeposit method that sends a POST request to the backend API with the deposit details
+    makeDeposit: (depositData) => {
+        return api.post('/transactions', depositData);
     },
 
     // getTransactions method that sends a GET request to the backend API to retrieve transactions for a specific account
