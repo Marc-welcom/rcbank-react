@@ -9,6 +9,7 @@ import Profile from "./pages/Profile";
 import UpdateProfile from "./pages/UpdateProfile";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import Transactions from "./pages/Transactions";
 
 function App() {
   return (
@@ -25,6 +26,8 @@ function App() {
         <Route path="/update-profile" element={<UpdateProfile />} ></Route>
         <Route path="/forgot-password" element={<ForgotPassword />} ></Route>
         <Route path="/reset-password" element={<ResetPassword />} ></Route>
+
+        <Route path="/transactions" element={<Transactions />} ></Route>
 
         {/*Wildcard route */}
         <Route path="/*" element={<NotFound />} ></Route>
